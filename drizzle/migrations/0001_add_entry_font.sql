@@ -1,0 +1,1 @@
+ALTER TABLE public.diary_entries ADD COLUMN font text NOT NULL DEFAULT 'caveat';

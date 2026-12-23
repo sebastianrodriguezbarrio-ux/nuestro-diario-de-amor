@@ -10,33 +10,142 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiarioRouteImport } from './routes/_diario'
+import { Route as CarteroRouteImport } from './routes/cartero'
+import { Route as DiarioAjustesRouteImport } from './routes/_diario/ajustes'
+import { Route as DiarioDiarioRouteImport } from './routes/_diario/diario'
+import { Route as DiarioGratitudRouteImport } from './routes/_diario/gratitud'
+import { Route as DiarioHoyRouteImport } from './routes/_diario/hoy'
+import { Route as DiarioRecuerdosRouteImport } from './routes/_diario/recuerdos'
+import { Route as DiarioSorpresasRouteImport } from './routes/_diario/sorpresas'
+import { Route as DiarioSuenosRouteImport } from './routes/_diario/suenos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiarioRoute = DiarioRouteImport.update({
+  id: '/_diario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarteroRoute = CarteroRouteImport.update({
+  id: '/cartero',
+  path: '/cartero',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiarioAjustesRoute = DiarioAjustesRouteImport.update({
+  id: '/ajustes',
+  path: '/ajustes',
+  getParentRoute: () => DiarioRoute,
+} as any)
+const DiarioDiarioRoute = DiarioDiarioRouteImport.update({
+  id: '/diario',
+  path: '/diario',
+  getParentRoute: () => DiarioRoute,
+} as any)
+const DiarioGratitudRoute = DiarioGratitudRouteImport.update({
+  id: '/gratitud',
+  path: '/gratitud',
+  getParentRoute: () => DiarioRoute,
+} as any)
+const DiarioHoyRoute = DiarioHoyRouteImport.update({
+  id: '/hoy',
+  path: '/hoy',
+  getParentRoute: () => DiarioRoute,
+} as any)
+const DiarioRecuerdosRoute = DiarioRecuerdosRouteImport.update({
+  id: '/recuerdos',
+  path: '/recuerdos',
+  getParentRoute: () => DiarioRoute,
+} as any)
+const DiarioSorpresasRoute = DiarioSorpresasRouteImport.update({
+  id: '/sorpresas',
+  path: '/sorpresas',
+  getParentRoute: () => DiarioRoute,
+} as any)
+const DiarioSuenosRoute = DiarioSuenosRouteImport.update({
+  id: '/suenos',
+  path: '/suenos',
+  getParentRoute: () => DiarioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cartero': typeof CarteroRoute
+  '/ajustes': typeof DiarioAjustesRoute
+  '/diario': typeof DiarioDiarioRoute
+  '/gratitud': typeof DiarioGratitudRoute
+  '/hoy': typeof DiarioHoyRoute
+  '/recuerdos': typeof DiarioRecuerdosRoute
+  '/sorpresas': typeof DiarioSorpresasRoute
+  '/suenos': typeof DiarioSuenosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cartero': typeof CarteroRoute
+  '/ajustes': typeof DiarioAjustesRoute
+  '/diario': typeof DiarioDiarioRoute
+  '/gratitud': typeof DiarioGratitudRoute
+  '/hoy': typeof DiarioHoyRoute
+  '/recuerdos': typeof DiarioRecuerdosRoute
+  '/sorpresas': typeof DiarioSorpresasRoute
+  '/suenos': typeof DiarioSuenosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_diario': typeof DiarioRouteWithChildren
+  '/cartero': typeof CarteroRoute
+  '/_diario/ajustes': typeof DiarioAjustesRoute
+  '/_diario/diario': typeof DiarioDiarioRoute
+  '/_diario/gratitud': typeof DiarioGratitudRoute
+  '/_diario/hoy': typeof DiarioHoyRoute
+  '/_diario/recuerdos': typeof DiarioRecuerdosRoute
+  '/_diario/sorpresas': typeof DiarioSorpresasRoute
+  '/_diario/suenos': typeof DiarioSuenosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cartero'
+    | '/ajustes'
+    | '/diario'
+    | '/gratitud'
+    | '/hoy'
+    | '/recuerdos'
+    | '/sorpresas'
+    | '/suenos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cartero'
+    | '/ajustes'
+    | '/diario'
+    | '/gratitud'
+    | '/hoy'
+    | '/recuerdos'
+    | '/sorpresas'
+    | '/suenos'
+  id:
+    | '__root__'
+    | '/'
+    | '/_diario'
+    | '/cartero'
+    | '/_diario/ajustes'
+    | '/_diario/diario'
+    | '/_diario/gratitud'
+    | '/_diario/hoy'
+    | '/_diario/recuerdos'
+    | '/_diario/sorpresas'
+    | '/_diario/suenos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiarioRoute: typeof DiarioRouteWithChildren
+  CarteroRoute: typeof CarteroRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +157,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_diario': {
+      id: '/_diario'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DiarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cartero': {
+      id: '/cartero'
+      path: '/cartero'
+      fullPath: '/cartero'
+      preLoaderRoute: typeof CarteroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_diario/ajustes': {
+      id: '/_diario/ajustes'
+      path: '/ajustes'
+      fullPath: '/ajustes'
+      preLoaderRoute: typeof DiarioAjustesRouteImport
+      parentRoute: typeof DiarioRoute
+    }
+    '/_diario/diario': {
+      id: '/_diario/diario'
+      path: '/diario'
+      fullPath: '/diario'
+      preLoaderRoute: typeof DiarioDiarioRouteImport
+      parentRoute: typeof DiarioRoute
+    }
+    '/_diario/gratitud': {
+      id: '/_diario/gratitud'
+      path: '/gratitud'
+      fullPath: '/gratitud'
+      preLoaderRoute: typeof DiarioGratitudRouteImport
+      parentRoute: typeof DiarioRoute
+    }
+    '/_diario/hoy': {
+      id: '/_diario/hoy'
+      path: '/hoy'
+      fullPath: '/hoy'
+      preLoaderRoute: typeof DiarioHoyRouteImport
+      parentRoute: typeof DiarioRoute
+    }
+    '/_diario/recuerdos': {
+      id: '/_diario/recuerdos'
+      path: '/recuerdos'
+      fullPath: '/recuerdos'
+      preLoaderRoute: typeof DiarioRecuerdosRouteImport
+      parentRoute: typeof DiarioRoute
+    }
+    '/_diario/sorpresas': {
+      id: '/_diario/sorpresas'
+      path: '/sorpresas'
+      fullPath: '/sorpresas'
+      preLoaderRoute: typeof DiarioSorpresasRouteImport
+      parentRoute: typeof DiarioRoute
+    }
+    '/_diario/suenos': {
+      id: '/_diario/suenos'
+      path: '/suenos'
+      fullPath: '/suenos'
+      preLoaderRoute: typeof DiarioSuenosRouteImport
+      parentRoute: typeof DiarioRoute
+    }
   }
 }
 
+interface DiarioRouteChildren {
+  DiarioAjustesRoute: typeof DiarioAjustesRoute
+  DiarioDiarioRoute: typeof DiarioDiarioRoute
+  DiarioGratitudRoute: typeof DiarioGratitudRoute
+  DiarioHoyRoute: typeof DiarioHoyRoute
+  DiarioRecuerdosRoute: typeof DiarioRecuerdosRoute
+  DiarioSorpresasRoute: typeof DiarioSorpresasRoute
+  DiarioSuenosRoute: typeof DiarioSuenosRoute
+}
+
+const DiarioRouteChildren: DiarioRouteChildren = {
+  DiarioAjustesRoute: DiarioAjustesRoute,
+  DiarioDiarioRoute: DiarioDiarioRoute,
+  DiarioGratitudRoute: DiarioGratitudRoute,
+  DiarioHoyRoute: DiarioHoyRoute,
+  DiarioRecuerdosRoute: DiarioRecuerdosRoute,
+  DiarioSorpresasRoute: DiarioSorpresasRoute,
+  DiarioSuenosRoute: DiarioSuenosRoute,
+}
+
+const DiarioRouteWithChildren =
+  DiarioRoute._addFileChildren(DiarioRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiarioRoute: DiarioRouteWithChildren,
+  CarteroRoute: CarteroRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
