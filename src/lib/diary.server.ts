@@ -322,8 +322,8 @@ export async function saveEntry(token: string, entry: EntryInput) {
     mood: entry.mood,
     paper: entry.paper,
     font: entry.font,
-    stickers: entry.stickers as unknown as Json,
-    photos: entry.photos as unknown as Json,
+    stickers: entry.stickers as unknown as NonNullable<Json>,
+    photos: entry.photos as unknown as NonNullable<Json>,
     updated_at: new Date().toISOString(),
   });
   if (error) dbFail(error);
@@ -343,7 +343,7 @@ export async function saveItem(token: string, item: ItemInput) {
     text: item.text,
     done: item.done,
     item_date: item.itemDate,
-    data: item.data as unknown as Json,
+    data: item.data as unknown as NonNullable<Json>,
   };
   if (item.id) {
     const { error } = await db

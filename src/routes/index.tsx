@@ -3,6 +3,7 @@ import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@ta
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { HeartLock } from "@/components/diary/bits";
+import { InstallButton } from "@/components/diary/install-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -282,6 +283,12 @@ function LockScreen() {
                 Soy quien regaló este diario
               </button>
             )}
+          </div>
+        )}
+
+        {!open && (
+          <div className="mt-6">
+            <InstallButton />
           </div>
         )}
       </div>

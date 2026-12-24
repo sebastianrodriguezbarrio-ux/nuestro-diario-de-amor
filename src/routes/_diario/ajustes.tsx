@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { PageTitle, Section } from "@/components/diary/bits";
 import { celebrate } from "@/components/diary/hearts";
+import { InstallButton } from "@/components/diary/install-button";
 import { SettingsForm } from "@/components/diary/settings-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -86,6 +87,12 @@ function AjustesPage() {
             </Button>
           </div>
         </form>
+      </Section>
+      <Section title="Tener el diario en el teléfono">
+        <p className="mb-4 text-muted-foreground">
+          Guárdalo en la pantalla de inicio y ábrelo con su corazoncito, como cualquier otra app.
+        </p>
+        <InstallButton />
       </Section>
     </div>
   );
