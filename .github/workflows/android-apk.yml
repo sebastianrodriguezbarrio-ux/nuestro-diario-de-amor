@@ -21,22 +21,40 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Instalar Capacitor
-        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+      - name: Preparar Capacitor en carpeta limpia
+        run: |
+          mkdir -p apk-build/public
+          cp -r public/* apk-build/public/ 2>/dev/null || true
+          cat <<'EOF' > apk-build/capacitor.config.json
+          {
+            "appId": "app.lovable.diario",
+            "appName": "Mi diario secreto",
+            "webDir": "public",
+            "server": {
+              "url": "https://nuestro-diario-de-amor.lovable.app",
+              "cleartext": false
+            },
+            "android": {
+              "backgroundColor": "#ffe1ec"
+            }
+          }
+          EOF
+          cd apk-build
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Crear proyecto Android
+        working-directory: apk-build
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          npx cap add android
           npx cap sync android
 
       - name: Compilar APK de prueba
-        working-directory: android
+        working-directory: apk-build/android
         run: ./gradlew assembleDebug
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
           name: mi-diario-secreto-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: apk-build/android/app/build/outputs/apk/debug/app-debug.apk
